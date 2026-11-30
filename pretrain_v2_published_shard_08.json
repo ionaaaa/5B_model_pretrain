@@ -1,0 +1,310 @@
+{
+  "manifest_name": "pretrain_v2_published_shard_08",
+  "source": "docs/EEG_Lance_V2_同门可用Release目录.xlsx",
+  "shard_index": 8,
+  "shard_count": 8,
+  "expected_total_rows": 834338,
+  "datasets": [
+    {
+      "dataset_key": "brandl2020",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/brandl2020/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 35013,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "cmx7-mm",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/cmx7-mm/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 11330,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds001810",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds001810/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 33075,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003061",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003061/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 2907,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003474",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003474/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 13284,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003506",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003506/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 12778,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003509",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003509/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 17518,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003518",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003518/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 32425,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003522",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003522/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 20652,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003523",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003523/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 30569,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003555",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003555/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 32046,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003822",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003822/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 4648,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds003987",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds003987/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 18784,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004000",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004000/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 7401,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004017",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004017/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 4252,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004118",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004118/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 23829,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004120",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004120/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 47990,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004350",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004350/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 14946,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004356",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004356/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 16667,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004408",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004408/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 7607,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004514",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004514/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 5262,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004574",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004574/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 11251,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004587",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004587/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 9242,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds004595",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds004595/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 6177,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds005089",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds005089/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 24796,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds005106",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds005106/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 2008,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds005284",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds005284/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 871,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds005285",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds005285/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 9684,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds005397",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds005397/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 10064,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds005620",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds005620/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 6629,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds005863",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds005863/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 18497,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "ds006547",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/ds006547/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 14136,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "eldbeta",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/eldbeta/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 7721,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "figshare-26943565",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/figshare-26943565/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 8778,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "figshare-29264621",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/figshare-29264621/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 4735,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "figshare-5418967",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/figshare-5418967/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 12517,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "figshare-7658315",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/figshare-7658315/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 27162,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "first-episode-psychosis-rest-1",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/first-episode-psychosis-rest-1/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 2563,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "forenzo2023",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/forenzo2023/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 2800,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "jeong2020",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/jeong2020/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 44762,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "nmt",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/nmt/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 177096,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "toonfaces",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/toonfaces/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 6928,
+      "source_status": "PUBLISHED"
+    },
+    {
+      "dataset_key": "zhou2021-7-day-mi",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/zhou2021-7-day-mi/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 32938,
+      "source_status": "PUBLISHED"
+    }
+  ]
+}

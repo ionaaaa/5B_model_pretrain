@@ -1,0 +1,16 @@
+{
+  "manifest_name": "pretrain_v2_published_shard_05",
+  "source": "docs/EEG_Lance_V2_同门可用Release目录.xlsx",
+  "shard_index": 5,
+  "shard_count": 6,
+  "expected_total_rows": 5494720,
+  "datasets": [
+    {
+      "dataset_key": "physionet-2018-sleep-arousal-(nm000225)",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/physionet-2018-sleep-arousal-(nm000225)/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 5494720,
+      "source_status": "PUBLISHED"
+    }
+  ]
+}

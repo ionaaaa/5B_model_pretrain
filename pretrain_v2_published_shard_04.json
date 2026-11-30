@@ -1,0 +1,16 @@
+{
+  "manifest_name": "pretrain_v2_published_shard_04",
+  "source": "docs/EEG_Lance_V2_同门可用Release目录.xlsx",
+  "shard_index": 4,
+  "shard_count": 6,
+  "expected_total_rows": 9783460,
+  "datasets": [
+    {
+      "dataset_key": "tueg",
+      "lance_path": "${COS_MOUNT_ROOT}/datasets/tueg/releases/pretrain_V2/r001/data.lance",
+      "enabled": true,
+      "expected_rows": 9783460,
+      "source_status": "PUBLISHED"
+    }
+  ]
+}
