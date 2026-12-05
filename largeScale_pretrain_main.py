@@ -760,6 +760,7 @@ def main():
 
     rank0_print(rank, "Using device:", device)
     rank0_print(rank, "Model profile:", cfg.model.profile)
+    rank0_print(rank, "Transformer FFN bias:", cfg.model.ffn_bias)
     rank0_print(rank, "Data input mode:", cfg.data.input_mode)
     rank0_print(rank, "Run output dir:", run_dir)
     rank0_print(rank, "Checkpoint path template:", cfg.train.save_path)
@@ -941,6 +942,7 @@ def main():
         depth=cfg.model.depth,
         mlp_ratio=cfg.model.mlp_ratio,
         dropout=cfg.model.dropout,
+        ffn_bias=cfg.model.ffn_bias,
         n_channels=cfg.data.n_channels,
         n_time_patches=num_time_patches,
         n_bands=n_bands,

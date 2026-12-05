@@ -37,18 +37,27 @@ class EEGTransformerEncoder(nn.Module):
         depth=24,
         mlp_ratio=4.0,
         dropout=0.1,
+        ffn_bias=True,
     ):
         super().__init__()
 
+        dim_feedforward = int(d_model * mlp_ratio)
         encoder_layer = nn.TransformerEncoderLayer(
             d_model=d_model,
             nhead=n_heads,
-            dim_feedforward=int(d_model * mlp_ratio),
+            dim_feedforward=dim_feedforward,
             dropout=dropout,
             activation="gelu",
             batch_first=True,
             norm_first=True,
         )
+
+        # PyTorch's TransformerEncoderLayer ``bias`` switch also controls
+        # attention and LayerNorm biases. Replace only the FFN projections so
+        # this option has the narrower semantics requested by the config.
+        if not ffn_bias:
+            encoder_layer.linear1 = nn.Linear(d_model, dim_feedforward, bias=False)
+            encoder_layer.linear2 = nn.Linear(dim_feedforward, d_model, bias=False)
 
         self.encoder = nn.TransformerEncoder(
             encoder_layer,
@@ -129,6 +138,7 @@ class EEGPretrainModel(nn.Module):
         n_time_patches,
         n_bands,
         frames_per_patch,
+        ffn_bias=True,
     ):
         super().__init__()
 
@@ -157,6 +167,7 @@ class EEGPretrainModel(nn.Module):
             depth=depth,
             mlp_ratio=mlp_ratio,
             dropout=dropout,
+            ffn_bias=ffn_bias,
         )
 
         self.head = TimeFreqTokenHead(

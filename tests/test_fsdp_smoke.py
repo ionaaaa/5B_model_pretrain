@@ -89,6 +89,21 @@ class TestFSDPSmoke(unittest.TestCase):
         loss = run_tiny_step(model, optimizer, make_tiny_batch())
         self.assertGreater(loss, 0.0)
 
+    def test_ffn_bias_false_only_removes_feed_forward_biases(self):
+        kwargs = dict(TINY_MODEL_KWARGS)
+        kwargs["ffn_bias"] = False
+        model = EEGPretrainModel(**kwargs)
+        for layer in model.encoder.encoder.layers:
+            self.assertIsNone(layer.linear1.bias)
+            self.assertIsNone(layer.linear2.bias)
+            self.assertIsNotNone(layer.self_attn.in_proj_bias)
+            self.assertIsNotNone(layer.self_attn.out_proj.bias)
+            self.assertIsNotNone(layer.norm1.bias)
+            self.assertIsNotNone(layer.norm2.bias)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+        loss = run_tiny_step(model, optimizer, make_tiny_batch())
+        self.assertGreater(loss, 0.0)
+
     def test_auto_wrap_policy_targets_the_real_transformer_block(self):
         policy = fsdp_auto_wrap_policy()
         self.assertEqual(

@@ -19,6 +19,7 @@ class TestModelScale(unittest.TestCase):
         self.assertEqual(cfg.model.depth, 12)
         self.assertEqual(cfg.model.mlp_ratio, 4.0)
         self.assertEqual(cfg.model.d_model // cfg.model.n_heads, 64)
+        self.assertTrue(cfg.model.ffn_bias)
 
     def test_five_billion_profile_is_retained(self):
         cfg = apply_pretrain_profile(Config(), "5b")
@@ -28,6 +29,15 @@ class TestModelScale(unittest.TestCase):
         self.assertEqual(cfg.model.depth, 25)
         self.assertEqual(cfg.train.batch_size, 32)
         self.assertEqual(cfg.train.lr, 5e-5)
+        self.assertTrue(cfg.model.ffn_bias)
+
+    def test_five_billion_no_ffn_bias_profile_is_separate(self):
+        cfg = apply_pretrain_profile(Config(), "5b_ffn_bias_false")
+        self.assertEqual(cfg.model.profile, "5b_ffn_bias_false")
+        self.assertEqual(cfg.model.d_model, 4096)
+        self.assertEqual(cfg.model.n_heads, 16)
+        self.assertEqual(cfg.model.depth, 25)
+        self.assertFalse(cfg.model.ffn_bias)
 
 
 class TestDynamicMasking(unittest.TestCase):
