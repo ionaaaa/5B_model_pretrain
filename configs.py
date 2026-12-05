@@ -157,24 +157,24 @@ PRETRAIN_PROFILES = {
             "print_every": 50,
         },
     },
-    # New-data run variant: preserve the historical 5B profile while disabling
+    # New-data run variant: preserve the historical 50M profile while disabling
     # only the two feed-forward Linear biases in each Transformer block.
-    "5b_ffn_bias_false": {
+    "50m_ffn_bias_false": {
         "model": {
-            "d_model": 4096,
-            "n_heads": 16,
-            "depth": 25,
+            "d_model": 512,
+            "n_heads": 8,
+            "depth": 12,
             "mlp_ratio": 4.0,
             "ffn_bias": False,
             "dropout": 0.1,
         },
         "train": {
-            "batch_size": 32,
-            "num_workers": 8,
-            "num_epochs": 10,
-            "lr": 5e-5,
+            "batch_size": 64,
+            "num_workers": 0,
+            "num_epochs": 1,
+            "lr": 1e-4,
             "weight_decay": 1e-5,
-            "print_every": 50,
+            "print_every": 5,
         },
     },
 }

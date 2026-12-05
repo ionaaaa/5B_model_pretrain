@@ -31,12 +31,14 @@ class TestModelScale(unittest.TestCase):
         self.assertEqual(cfg.train.lr, 5e-5)
         self.assertTrue(cfg.model.ffn_bias)
 
-    def test_five_billion_no_ffn_bias_profile_is_separate(self):
-        cfg = apply_pretrain_profile(Config(), "5b_ffn_bias_false")
-        self.assertEqual(cfg.model.profile, "5b_ffn_bias_false")
-        self.assertEqual(cfg.model.d_model, 4096)
-        self.assertEqual(cfg.model.n_heads, 16)
-        self.assertEqual(cfg.model.depth, 25)
+    def test_fifty_million_no_ffn_bias_profile_is_separate(self):
+        cfg = apply_pretrain_profile(Config(), "50m_ffn_bias_false")
+        self.assertEqual(cfg.model.profile, "50m_ffn_bias_false")
+        self.assertEqual(cfg.model.d_model, 512)
+        self.assertEqual(cfg.model.n_heads, 8)
+        self.assertEqual(cfg.model.depth, 12)
+        self.assertEqual(cfg.train.batch_size, 64)
+        self.assertEqual(cfg.train.lr, 1e-4)
         self.assertFalse(cfg.model.ffn_bias)
 
 
