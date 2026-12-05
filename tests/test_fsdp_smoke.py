@@ -100,6 +100,16 @@ class TestFSDPSmoke(unittest.TestCase):
             self.assertIsNotNone(layer.self_attn.out_proj.bias)
             self.assertIsNotNone(layer.norm1.bias)
             self.assertIsNotNone(layer.norm2.bias)
+        model.eval()
+        eval_batch = make_tiny_batch()
+        with torch.no_grad():
+            pred = model(
+                token_inputs=eval_batch["token_inputs"],
+                token_channel_indices=eval_batch["token_channel_indices"],
+                token_time_indices=eval_batch["token_time_indices"],
+            )
+        self.assertEqual(pred.shape, (2, 12, 5, 4))
+        model.train()
         optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
         loss = run_tiny_step(model, optimizer, make_tiny_batch())
         self.assertGreater(loss, 0.0)

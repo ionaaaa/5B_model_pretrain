@@ -2,6 +2,11 @@ import torch
 import torch.nn as nn
 
 
+def _gelu_without_transformer_fastpath(x):
+    """GELU callable that keeps biasless FFNs off PyTorch's fused eval path."""
+    return torch.nn.functional.gelu(x)
+
+
 class PatchTokenizer(nn.Module):
     """
     把每个 channel-time patch 映射成 Transformer token embedding。
@@ -42,12 +47,17 @@ class EEGTransformerEncoder(nn.Module):
         super().__init__()
 
         dim_feedforward = int(d_model * mlp_ratio)
+        # PyTorch's fused eval/no-grad encoder path assumes a uniform bias
+        # policy and dereferences every FFN bias as a Tensor. A custom callable
+        # is mathematically the same GELU while selecting the safe public
+        # fallback path for the intentionally mixed-bias configuration.
+        activation = "gelu" if ffn_bias else _gelu_without_transformer_fastpath
         encoder_layer = nn.TransformerEncoderLayer(
             d_model=d_model,
             nhead=n_heads,
             dim_feedforward=dim_feedforward,
             dropout=dropout,
-            activation="gelu",
+            activation=activation,
             batch_first=True,
             norm_first=True,
         )
