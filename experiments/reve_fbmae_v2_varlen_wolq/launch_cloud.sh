@@ -6,12 +6,11 @@ EXP_ROOT="${REVE_VARLEN_EXP_ROOT:-$SCRIPT_ROOT}"
 export REVE_VARLEN_EXP_ROOT="$EXP_ROOT"
 export REVE_VARLEN_ALLOWED_CFS_ROOT="${REVE_VARLEN_ALLOWED_CFS_ROOT:-$EXP_ROOT}"
 
-# Use the same virtualenv as the reference TiONE jobs.  Keep a fallback for
-# local/static checks where /opt/venv is not present.
+# The successful reference variable-length pretraining job used the image's
+# default `python3`.  Allow an explicit override, but do not silently prefer a
+# downstream-evaluation virtualenv with a different package set.
 if [[ -n "${REVE_PYTHON_BIN:-}" ]]; then
     PYTHON_BIN="$REVE_PYTHON_BIN"
-elif [[ -x /opt/venv/bin/python ]]; then
-    PYTHON_BIN=/opt/venv/bin/python
 else
     PYTHON_BIN=$(command -v python3)
 fi
