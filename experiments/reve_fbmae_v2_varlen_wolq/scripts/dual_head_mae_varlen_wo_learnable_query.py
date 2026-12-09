@@ -109,6 +109,18 @@ class HybridDualHeadMAE(nn.Module):
 
         self.config = config
 
+        # ``init_mae`` is shared with the legacy learnable-query model and
+        # unconditionally reads ``model.token_avg``.  This model deliberately
+        # has no learnable query, so expose the shared initializer interface as
+        # explicitly disabled without creating ``cls_query_token``.
+        if bool(getattr(config, "token_avg", False)):
+            raise ValueError(
+                "HybridDualHeadMAE without a learnable query does not support "
+                "token_avg=True"
+            )
+        self.token_avg = False
+        self.token_avg_lambda = 0.0
+
         self.masking_ratio = float(config.decoder.masking.ratio)
 
         if not (0.0 < self.masking_ratio < 1.0):
