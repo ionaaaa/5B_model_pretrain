@@ -5,6 +5,30 @@ SCRIPT_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 EXP_ROOT="${REVE_VARLEN_EXP_ROOT:-$SCRIPT_ROOT}"
 export REVE_VARLEN_EXP_ROOT="$EXP_ROOT"
 export REVE_VARLEN_ALLOWED_CFS_ROOT="${REVE_VARLEN_ALLOWED_CFS_ROOT:-$EXP_ROOT}"
+
+# Use the same virtualenv as the reference TiONE jobs.  Keep a fallback for
+# local/static checks where /opt/venv is not present.
+if [[ -n "${REVE_PYTHON_BIN:-}" ]]; then
+    PYTHON_BIN="$REVE_PYTHON_BIN"
+elif [[ -x /opt/venv/bin/python ]]; then
+    PYTHON_BIN=/opt/venv/bin/python
+else
+    PYTHON_BIN=$(command -v python3)
+fi
+if [[ ! -x "$PYTHON_BIN" ]]; then
+    echo "Missing executable Python interpreter: $PYTHON_BIN" >&2
+    exit 2
+fi
+
+# The copied REVE source is bundled with this experiment; do not depend on a
+# chenx PYTHONPATH inherited from another job.
+UPSTREAM_SRC="$EXP_ROOT/upstream/src"
+if [[ ! -f "$UPSTREAM_SRC/utils/stable_adamw.py" ]]; then
+    echo "Missing bundled REVE source: $UPSTREAM_SRC/utils/stable_adamw.py" >&2
+    exit 2
+fi
+export PATH="$(dirname "$PYTHON_BIN"):$PATH"
+export PYTHONPATH="$UPSTREAM_SRC:$EXP_ROOT/scripts${PYTHONPATH:+:$PYTHONPATH}"
 if [[ $# -lt 1 ]]; then
     echo "Usage: $0 <output_dir> [train args...]" >&2
     exit 2
@@ -117,9 +141,10 @@ cd "$EXP_ROOT"
     echo "NICs: $(ip -br addr show 2>/dev/null | grep -v 'lo' | awk '{print $1,$3}' | tr '\n' '; ' || echo unknown)"
     echo "NCCL env: IB_DISABLE=${NCCL_IB_DISABLE:-unset} IB_HCA=${NCCL_IB_HCA:-unset} GID=${NCCL_IB_GID_INDEX:-unset} SOCKET_IFNAME=${NCCL_SOCKET_IFNAME:-unset} QPS=${NCCL_IB_QPS_PER_CONNECTION:-unset}"
     echo "============================================================"
-    python3 -B - <<'PY'
+    "$PYTHON_BIN" -B - <<'PY'
+import importlib
 import importlib.util
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from packaging.version import Version
 
 required = {
@@ -138,7 +163,17 @@ for mod_name, pkg_spec in required.items():
         errors.append(f"missing module {mod_name}")
         continue
     dist_name = pkg_spec[0] if pkg_spec is not None else "torch"
-    dist_ver = version(dist_name)
+    try:
+        dist_ver = version(dist_name)
+    except PackageNotFoundError:
+        # Some production images contain a valid `lance` module without the
+        # `pylance` dist-info directory.  The runtime module version is the
+        # authoritative compatibility signal in that packaging layout.
+        module = importlib.import_module(mod_name)
+        dist_ver = getattr(module, "__version__", None)
+        if not dist_ver:
+            errors.append(f"{mod_name} is importable but has no package or module version")
+            continue
     versions[dist_name] = dist_ver
     if pkg_spec is not None and pkg_spec[1] is not None and Version(dist_ver) < Version(pkg_spec[1]):
         errors.append(f"{dist_name}=={dist_ver} < required {pkg_spec[1]}")
@@ -149,7 +184,6 @@ PY
     nvidia-smi --query-gpu=index,name,memory.total,power.limit --format=csv
 } 2>&1 | tee -a "${LOG_TARGETS[@]}"
 
-TORCHRUN_BIN="${TORCHRUN_BIN:-torchrun}"
 BASE_MASTER_PORT="$MASTER_PORT"
 LAUNCH_TAG="${LAUNCH_ID:-${MASTER_ADDR//[^a-zA-Z0-9]/_}_${BASE_MASTER_PORT}}"
 LAUNCH_TAG="${LAUNCH_TAG//[^a-zA-Z0-9._-]/_}"
@@ -178,7 +212,7 @@ while true; do
         CMD_ARGS+=(--exclude-budgets "${EXTRA_EXCLUDE_BUDGETS[@]}")
     fi
     if [[ "$NNODES" -gt 1 ]]; then
-        "$TORCHRUN_BIN" \
+        "$PYTHON_BIN" -m torch.distributed.run \
             --nnodes="$NNODES" \
             --node_rank="$NODE_RANK" \
             --nproc_per_node="$NGPU" \
@@ -190,7 +224,7 @@ while true; do
             2>&1 | tee -a "${LOG_TARGETS[@]}" "$ATTEMPT_LOG"
         rc=${PIPESTATUS[0]}
     else
-        "$TORCHRUN_BIN" \
+        "$PYTHON_BIN" -m torch.distributed.run \
             --standalone \
             --nproc_per_node="$NGPU" \
             "$EXP_ROOT/scripts/train_v2_varlen_16gpu.py" \
@@ -211,7 +245,7 @@ while true; do
 
     DECISION_FILE="$COORD_DIR/decision_${ATTEMPT}.json"
     if [[ "$NODE_RANK" -eq 0 ]]; then
-        python3 -B - "$COORD_DIR" "$ATTEMPT" "$NNODES" "$DECISION_FILE" <<'PY'
+        "$PYTHON_BIN" -B - "$COORD_DIR" "$ATTEMPT" "$NNODES" "$DECISION_FILE" <<'PY'
 import json, os, re, sys, time
 from pathlib import Path
 
@@ -266,7 +300,7 @@ with tmp_path.open("w", encoding="utf-8") as handle:
 os.replace(tmp_path, dec_path)
 PY
     else
-        python3 -B - "$DECISION_FILE" <<'PY'
+        "$PYTHON_BIN" -B - "$DECISION_FILE" <<'PY'
 import sys, time
 from pathlib import Path
 
@@ -280,7 +314,7 @@ sys.exit(0)
 PY
     fi
 
-    FAILED_BUDGET=$(python3 -B - "$DECISION_FILE" <<'PY'
+    FAILED_BUDGET=$("$PYTHON_BIN" -B - "$DECISION_FILE" <<'PY'
 import json, sys
 from pathlib import Path
 
