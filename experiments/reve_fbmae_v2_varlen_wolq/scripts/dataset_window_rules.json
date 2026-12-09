@@ -1,0 +1,321 @@
+{
+  "description": "Declarative Tier 1 curated variable-length event rules, deduplication, exclusions, and sister subject groups for pretrain_V2.",
+  "h_buckets": [1, 2, 3, 4, 5, 8, 11, 16, 22, 33],
+  "excluded_non_scalp_datasets": [
+    "ds004015",
+    "ds004369",
+    "ds004381",
+    "ds006126",
+    "ds007895"
+  ],
+  "duplicate_drop_datasets": {
+    "ds004324": "exact duplicate of toonfaces (26 identical recordings, 19.22h)",
+    "ds006018": "exact duplicate of ds005863 (357 identical recordings, 50.89h)"
+  },
+  "tuh_overlap_dedup": {
+    "keep_with_events": "tusz",
+    "dedup_from": "tueg",
+    "match_regex": "([a-z]{8}_s\\d+_t\\d+)"
+  },
+  "sister_subject_groups": {
+    "tuh_family": ["tueg", "tusz"],
+    "ds004816_4817": ["ds004816", "ds004817"],
+    "ds002722_2724": ["ds002722", "ds002723", "ds002724"],
+    "ds003885_3887": ["ds003885", "ds003887"]
+  },
+  "pre_epoched_datasets": {
+    "ds004000": {"native_h": 5, "max_samples": 1200, "note": "6.0s independent trials (1200 samples)"},
+    "m3cv": {"native_h": 4, "max_samples": 800, "note": "4.0s independent trials"},
+    "ds007648": {"native_h": 5, "max_samples": 1200, "note": "6.0s independent epochs"}
+  },
+  "corrupted_lance_events_datasets": [
+    "omni-aveeg"
+  ],
+  "zero_event_continuous_datasets": [
+    "tueg",
+    "nmt",
+    "ds003555",
+    "ds003969",
+    "ds004408",
+    "ds004504",
+    "ds004840",
+    "ds003775",
+    "first-episode-psychosis-rest-1",
+    "ds002720"
+  ],
+  "hbn_datasets": [
+    "ds005505",
+    "ds005506",
+    "ds005507",
+    "ds005508",
+    "ds005509",
+    "ds005510",
+    "ds005511",
+    "ds005512",
+    "ds005514"
+  ],
+  "domain_tiers": {
+    "clinical": ["tueg", "tusz", "nmt"],
+    "sleep": [
+      "physionet-2018-sleep-arousal-(nm000225)",
+      "ds005555",
+      "ds007181",
+      "ds003555"
+    ]
+  },
+  "multiscale_priors": {
+    "default_continuous": {"1": 0.10, "2": 0.15, "5": 0.25, "11": 0.30, "22": 0.10, "33": 0.10},
+    "sleep_continuous": {"11": 0.20, "16": 0.15, "22": 0.15, "33": 0.50},
+    "task_context_30pct": {"1": 0.15, "2": 0.15, "4": 0.20, "5": 0.15, "11": 0.25, "22": 0.05, "33": 0.05}
+  },
+  "tier1_rules": {
+    "alexmi": {
+      "mode": "anchor_fixed",
+      "field": "source.event_code",
+      "values": ["2", "3", "4"],
+      "offset_start_sec": 0.0,
+      "duration_sec": 3.0
+    },
+    "bnci2014-002": {
+      "mode": "anchor_fixed",
+      "field": "source.trial_type",
+      "values": ["right_hand", "feet"],
+      "offset_start_sec": 0.0,
+      "duration_sec": 5.0
+    },
+    "bnci2014-004": {
+      "mode": "anchor_fixed",
+      "field": "source.class_code",
+      "values": ["1", "2"],
+      "offset_start_sec": 3.0,
+      "duration_sec": 4.0
+    },
+    "bnci2014-008": {
+      "mode": "p300_merge",
+      "sample_field": "source.source_sample",
+      "code_fields": ["source.target_code", "source.stimulus_code"],
+      "offset_start_sec": -0.2,
+      "duration_sec": 1.0
+    },
+    "bnci2014-009": {
+      "mode": "p300_merge",
+      "sample_field": "source.source_sample",
+      "code_fields": ["source.target_code", "source.stimulus_code"],
+      "offset_start_sec": -0.2,
+      "duration_sec": 1.0
+    },
+    "bnci2015-001": {
+      "mode": "anchor_fixed",
+      "field": "source.class_code",
+      "values": ["1", "2"],
+      "offset_start_sec": 3.0,
+      "duration_sec": 5.0
+    },
+    "bnci2015-003": {
+      "mode": "p300_merge",
+      "sample_field": "source.source_sample",
+      "code_fields": ["source.target_code", "source.flash_code"],
+      "offset_start_sec": -0.2,
+      "duration_sec": 1.0
+    },
+    "bnci2015-004": {
+      "mode": "anchor_fixed",
+      "field": "source.class_code",
+      "values": ["1", "2", "3", "4", "5"],
+      "offset_start_sec": 3.0,
+      "duration_sec": 7.3
+    },
+    "jeong2020": {
+      "mode": "anchor_nonempty_field",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary", "rest"],
+      "offset_start_sec": 0.0,
+      "duration_sec": 4.0
+    },
+    "inria-large": {
+      "mode": "anchor_fixed",
+      "field": "source.description",
+      "values": ["769", "770"],
+      "offset_start_sec": 0.0,
+      "duration_sec": 5.0
+    },
+    "brandl2020": {
+      "mode": "anchor_duration_or_fixed",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary", "New Segment/"],
+      "offset_start_sec": 0.0,
+      "fallback_duration_sec": 4.0
+    },
+    "forenzo2023": {
+      "mode": "anchor_duration_or_fixed",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": 0.0,
+      "fallback_duration_sec": 4.0
+    },
+    "hefmi-ich-shi2025": {
+      "mode": "anchor_duration_or_fixed",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": 0.0,
+      "fallback_duration_sec": 4.0
+    },
+    "liu-lv2023-stroke-mi": {
+      "mode": "anchor_duration_or_fixed",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": 0.0,
+      "fallback_duration_sec": 4.0
+    },
+    "ma2020": {
+      "mode": "anchor_duration_or_fixed",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": 0.0,
+      "fallback_duration_sec": 4.0
+    },
+    "zhou2021-7-day-mi": {
+      "mode": "anchor_fixed",
+      "field": "source.trial_type",
+      "values": ["left_hand", "right_hand", "feet", "rest"],
+      "offset_start_sec": 0.0,
+      "duration_sec": 5.0
+    },
+    "inner-speech-nieto": {
+      "mode": "anchor_fixed",
+      "field": "source.event_code",
+      "values": ["44"],
+      "offset_start_sec": 0.0,
+      "duration_sec": 2.8
+    },
+    "cinebrain-eeg-hf": {
+      "mode": "cinebrain_tr",
+      "stride_tr": 5,
+      "duration_sec": 4.0
+    },
+    "ds003690": {
+      "mode": "anchor_fixed",
+      "field": "source.trial_type",
+      "values": ["go", "no-go", "cue"],
+      "offset_start_sec": -0.2,
+      "duration_sec": 1.0
+    },
+    "ds004574": {
+      "mode": "anchor_fixed",
+      "field": "source.description",
+      "values": ["S  1", "S 1"],
+      "offset_start_sec": -1.0,
+      "duration_sec": 3.7
+    },
+    "ds004860": {
+      "mode": "anchor_fixed",
+      "field": "source.type",
+      "values": ["3", "4", "5", "6"],
+      "offset_start_sec": -0.2,
+      "duration_sec": 1.0
+    },
+    "ds006768": {
+      "mode": "anchor_fixed",
+      "field": "source.trial_type",
+      "values": ["target", "event", "distractor"],
+      "offset_start_sec": -0.5,
+      "duration_sec": 1.9
+    },
+    "ds008083": {
+      "mode": "anchor_fixed",
+      "field": "source.trial_type",
+      "values": ["S_1", "S_2", "S_4", "S_8", "S_16"],
+      "offset_start_sec": -0.6,
+      "duration_sec": 1.9
+    },
+    "toonfaces": {
+      "mode": "anchor_prefix",
+      "field": "source.trial_type",
+      "prefixes": ["img/", "toon/", "sf/"],
+      "offset_start_sec": -0.2,
+      "duration_sec": 1.0
+    },
+    "ds004706": {
+      "mode": "anchor_multi_rule",
+      "field": "source.trial_type",
+      "rules": [
+        {"values": ["WORD"], "offset_start_sec": 0.3, "duration_sec": 1.0},
+        {"values": ["REC_WORD"], "offset_start_sec": -0.9, "duration_sec": 1.0}
+      ]
+    },
+    "ds004356": {
+      "mode": "anchor_nonempty_field",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": 0.0,
+      "duration_sec": 10.0
+    },
+    "ds003751": {
+      "mode": "anchor_fixed",
+      "field": "source.description",
+      "values": ["clic"],
+      "offset_start_sec": -1.0,
+      "duration_sec": 7.3
+    },
+    "ds007181": {
+      "mode": "sleep_epoch_30s",
+      "field": "source.stage",
+      "valid_values": ["W", "N1", "N2", "N3", "REM", "R"],
+      "duration_sec": 29.8
+    },
+    "ds005555": {
+      "mode": "sleep_epoch_30s",
+      "field": "source.stage_ai",
+      "valid_values": ["0", "1", "2", "3", "4", "5", "W", "N1", "N2", "N3", "REM", "R"],
+      "duration_sec": 29.8
+    },
+    "physionet-2018-sleep-arousal-(nm000225)": {
+      "mode": "physionet_sleep_arousal"
+    },
+    "tusz": {
+      "mode": "tusz_seizure"
+    },
+    "eldbeta": {
+      "mode": "anchor_duration_or_fixed",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": 0.0,
+      "fallback_duration_sec": 4.0
+    },
+    "mamem1": {
+      "mode": "anchor_duration_or_fixed",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": 0.0,
+      "fallback_duration_sec": 4.0
+    },
+    "ds005811": {
+      "mode": "anchor_nonempty_field",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": -0.1,
+      "duration_sec": 1.0
+    },
+    "ds003885": {
+      "mode": "anchor_nonempty_field",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": -0.2,
+      "duration_sec": 1.0
+    },
+    "ds003887": {
+      "mode": "anchor_nonempty_field",
+      "field": "source.trial_type",
+      "exclude_values": ["", "n/a", "boundary"],
+      "offset_start_sec": -0.2,
+      "duration_sec": 1.0
+    },
+    "ds004563": {
+      "mode": "anchor_duration_or_fixed",
+      "field": "source.target",
+      "exclude_values": ["", "n/a"],
+      "offset_start_sec": 0.0,
+      "fallback_duration_sec": 2.8
+    }
+  }
+}

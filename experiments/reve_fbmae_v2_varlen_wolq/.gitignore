@@ -1,0 +1,8 @@
+.runtime/
+runs/
+credentials/
+data_index_train
+data_index_val
+index_generations/
+__pycache__/
+*.pyc

@@ -1,0 +1,19 @@
+{
+  "source_experiment_read_only": "/mnt/cfs/chenx/A_EEGFM_mixdata/experiments/reve_fbmae_v2_varlen_16gpu_20261129",
+  "source_scripts_directory": "/mnt/cfs/chenx/A_EEGFM_mixdata/experiments/reve_fbmae_v2_varlen_16gpu_20261129/scripts",
+  "user_model_source": "C:/Users/EDY/Downloads/dual_head_mae_varlen_WOLearnableQuery.py",
+  "source_sha256": {
+    "user_model": "9bd66c5866ce69d594006053f8d4fb6de7722fb937765b3dfdff07b68bbdfdcb",
+    "dual_head_mae_varlen.py": "7ffeb3c9cbf9165d4862066c906b1743d95a91ba4c06bccb0f191904548ae898",
+    "train_v2_varlen_16gpu.py": "12de66771dbca3273d6053eb24bf33f3e536bc467a3f47cb0b22b7deed9e027a",
+    "ram_data_v2_varlen.py": "b35f1265c86830c9710fff1b7e8bc96ce67a892dd657f14c2b57bb414eb11dd0",
+    "launch_cloud.sh": "d5a8b18b1937ab0d3469b0a1276f9ab95df8c30f22968a5d5d2001055fe75ab2"
+  },
+  "local_adaptations": [
+    "Added registry selection for learnable-query and no-learnable-query variants.",
+    "Made trainer metrics and encoder export compatible with the no-query model.",
+    "Vendored the small REVE upstream source/HF template to remove code dependency on chenx.",
+    "Moved writable roots, credentials, and optional coordinate metadata to user-owned/configurable paths.",
+    "Omitted the source submit_tione.py because it contains source-owner-specific credentials and routing."
+  ]
+}
